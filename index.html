@@ -72,6 +72,7 @@ footer p{margin:.5rem 0}
 .about,.support{max-width:68ch;margin:2.5rem auto 0;text-align:center}
 .about h2,.support h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 .5rem}
 .about p,.support p{margin:.5rem 0;color:var(--muted)}
+.about .dedic{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink)}
 .about ul{list-style:none;padding:0;margin:.8rem 0 0;color:var(--muted);font-size:.98rem}
 .about li{margin:.2rem 0}
 .support{background:linear-gradient(180deg,rgba(255,200,87,.2),rgba(245,160,74,.08));border:1px solid var(--gold2);border-radius:20px;padding:1.4rem 1.2rem}
@@ -101,6 +102,7 @@ footer p{margin:.5rem 0}
   </section>
   <section class="about" aria-labelledby="a-h">
     <h2 id="a-h"></h2>
+    <p class="dedic" id="a-d"></p>
     <p id="a-p"></p>
     <ul id="a-ul"></ul>
   </section>
@@ -144,7 +146,7 @@ const UI = {
     f2:"Affirmations, reflections and little acts of light were written for this project. Free to enjoy, every day.",
     sH:"Support this calendar",sP:"24 Days of Light is free and always will be. If it brought a little light to your day, you are welcome to support it. This is entirely optional and so appreciated.",
     sBtn:n=>"Support on "+n,
-    aH:"About this calendar",aP:"A free, bilingual online Advent calendar. A new door opens each day from 1 to 24 December, with an affirmation, Bible verses, a reflection and a little act of light to share with someone.",
+    aH:"About this calendar",aD:"Created for my daughter and everyone following Advent, interested in Advent, or wishing to receive messages of love, trust, hope, faith and peace.",aP:"A free, bilingual online Advent calendar. A new door opens each day from 1 to 24 December, with an affirmation, Bible verses, a reflection and a little act of light to share with someone.",
     aL:["24 doors, each opening on its own date","English and French","Works on phones, tablets and computers","No sign-up, no tracking, no ads"]},
   fr:{title:"24 Jours de Lumière",sub:"Un moment quotidien de foi, de réflexion et de bonté, du 1er au 24 décembre.",
     day:n=>"Jour "+n,aff:"🌱 Affirmations",bib:"📖 Bible",ref:"💭 Réflexion",act:"❤️ Petite action de lumière",
@@ -156,7 +158,7 @@ const UI = {
     f2:"Les affirmations, réflexions et petites actions de lumière ont été écrites pour ce projet. À savourer librement, chaque jour.",
     sH:"Soutenir ce calendrier",sP:"24 Jours de Lumière est gratuit et le restera. Si ce calendrier a apporté un peu de lumière à votre journée, vous pouvez le soutenir. C’est entièrement facultatif et très apprécié.",
     sBtn:n=>"Soutenir sur "+n,
-    aH:"À propos de ce calendrier",aP:"Un calendrier de l’Avent en ligne, gratuit et bilingue. Une nouvelle porte s’ouvre chaque jour du 1er au 24 décembre, avec une affirmation, des versets bibliques, une réflexion et une petite action de lumière à partager.",
+    aH:"À propos de ce calendrier",aD:"Créé pour ma fille et pour toutes celles et ceux qui suivent l’Avent, s’intéressent à l’Avent ou souhaitent recevoir des messages d’amour, de confiance, d’espoir, de foi et de paix.",aP:"Un calendrier de l’Avent en ligne, gratuit et bilingue. Une nouvelle porte s’ouvre chaque jour du 1er au 24 décembre, avec une affirmation, des versets bibliques, une réflexion et une petite action de lumière à partager.",
     aL:["24 portes, chacune s’ouvrant à sa date","Anglais et français","Fonctionne sur téléphone, tablette et ordinateur","Sans inscription, sans suivi, sans publicité"]}
 };
 const $ = id => document.getElementById(id);
@@ -190,7 +192,7 @@ function renderText(){
   document.documentElement.lang = lang;
   document.title = u.title+" · "+(lang==="en"?"24 Jours de Lumière":"24 Days of Light");
   $("title").textContent=u.title; $("sub").textContent=u.sub;
-  $("a-h").textContent=u.aH; $("a-p").textContent=u.aP; $("a-ul").innerHTML=u.aL.map(x=>"<li>"+x+"</li>").join("");
+  $("a-h").textContent=u.aH; $("a-d").textContent=u.aD; $("a-p").textContent=u.aP; $("a-ul").innerHTML=u.aL.map(x=>"<li>"+x+"</li>").join("");
   const sup=SUPPORT.filter(s=>s.url&&/^https:\/\//.test(s.url)); $("support").hidden=!sup.length;
   if(sup.length){ $("s-h").textContent=u.sH; $("s-p").textContent=u.sP;
     $("s-btns").innerHTML=sup.map(s=>`<a class="btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${u.sBtn(s.name)}</a>`).join(""); }
